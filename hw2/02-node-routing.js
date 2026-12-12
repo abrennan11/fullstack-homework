@@ -12,18 +12,37 @@ const port = process.env.PORT || 5001;
 // For other routes, such as http://localhost:5001/other, this exercise should return a status code 404 with '404 - page not found' in html format
 
 const server = http.createServer((req, res) => {
-  const routes = [
-    'welcome',
-    'redirect',
-    'redirected',
-    'cache',
-    'cookie',
-    'other',
-  ];
-
-  res.writeHead(200, { 'Content-Type': 'text/html' });
-  res.write('Node Routing Exercise');
-  res.end();
+  switch (req.url) {
+    case '/welcome':
+      res.writeHead(200, { 'Content-Type': 'text/html' });
+      res.end('Welcome to the Node Routing Exercise');
+      break;
+    case '/redirect':
+      res.writeHead(302, { Location: '/redirected' });
+      res.end();
+      break;
+    case '/redirected':
+      res.writeHead(200, { 'Content-Type': 'text/html' });
+      res.end('You have been redirected');
+      break;
+    case '/cache':
+      res.writeHead(200, {
+        'Content-Type': 'text/html',
+        'Cache-Control': 'max-age=86400',
+      });
+      res.end('this resource was cached');
+      break;
+    case '/cookie':
+      res.writeHead(200, {
+        'Content-Type': 'text/plain',
+        'Set-Cookie': 'hello=world',
+      });
+      res.end('cookies… yummm');
+      break;
+    default:
+      res.writeHead(404, { 'Content-Type': 'text/html' });
+      res.end('404 - page not found');
+  }
 });
 
 server.listen(port, () => {
